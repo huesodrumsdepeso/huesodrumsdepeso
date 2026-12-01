@@ -291,6 +291,25 @@
     .fcopy { font-size: 0.72rem; color: rgba(255,255,255,0.2); }
     .fcopy a { color: var(--gold); opacity: 0.5; }
 
+    /* ── GEAR / RECOMENDADOS ── */
+    .gear { background: var(--gray); }
+    .gear-disclaimer { font-size: 0.78rem; color: var(--muted); margin-bottom: 2rem; max-width: 640px; }
+    .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1.2rem; }
+    .gc { background: var(--carbon); border: 1px solid rgba(212,175,55,0.1); border-radius: var(--r); padding: 1.6rem 1.4rem; display: flex; flex-direction: column; transition: border-color var(--t), transform var(--t); }
+    .gc:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .gc-cat { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 0.6rem; }
+    .gc h3 { font-family: 'Oswald', sans-serif; font-size: 1rem; color: var(--white); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.6rem; line-height: 1.3; }
+    .gc p { font-size: 0.85rem; color: var(--muted); flex-grow: 1; margin-bottom: 1.2rem; }
+    .gc-price { font-family: 'Oswald', sans-serif; font-size: 0.85rem; color: var(--gold); margin-bottom: 1rem; }
+    .gc .btn { text-align: center; }
+
+    /* ── BLOG CARDS ── */
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.2rem; margin-top: 2rem; }
+    .blc { background: var(--carbon); border: 1px solid rgba(255,255,255,0.05); border-radius: var(--r); padding: 1.6rem 1.4rem; transition: border-color var(--t), transform var(--t); }
+    .blc:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .blc h4 { font-family: 'Oswald', sans-serif; font-size: 0.95rem; color: var(--white); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 0.6rem; }
+    .blc p { font-size: 0.82rem; color: var(--muted); margin-bottom: 1rem; }
+
     /* ── REVEAL ── */
     .r { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .r.on { opacity: 1; transform: translateY(0); }
@@ -332,6 +351,7 @@
       <li><a href="#videos">Videos</a></li>
       <li><a href="#twitch-live" style="color:#FF4500;font-weight:700;">● En Vivo</a></li>
       <li><a href="#book">Libro</a></li>
+      <li><a href="#gear">Gear</a></li>
       <li><a href="#contact">Contacto</a></li>
     </ul>
     <button class="ham" id="ham" aria-label="Menú"><span></span><span></span><span></span></button>
@@ -613,6 +633,80 @@
           <a href="https://link.amazon/B0hZiUVgb" target="_blank" rel="noopener" class="btn btn-gold">Libro 4 — Amazon</a>
           <a href="#contact" class="btn btn-ghost">Consultoría 1:1</a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEAR / RECOMENDADOS -->
+<section class="gear" id="gear">
+  <div class="wrap">
+    <p class="label r">Lo que uso para producir</p>
+    <h2 class="r">Gear & <span>Recomendados</span></h2>
+    <div class="line r"></div>
+    <p class="gear-disclaimer r">Como Afiliado de Amazon, obtengo comisiones por compras calificadas. Esto no cambia el precio que pagas y me ayuda a seguir creando contenido para Neo Cuban Beat.</p>
+
+    <div class="gear-grid">
+      <div class="gc r">
+        <div class="gc-cat">Micrófono · Batería/Caja</div>
+        <h3>Shure SM57-LC</h3>
+        <p>El micrófono dinámico más usado en grabación de caja, toms y amplificadores. Resistente, versátil y el punto de partida de cualquier home studio serio.</p>
+        <div class="gc-price">desde US$89</div>
+        <a href="https://www.amazon.com/dp/B0000AQRST?tag=onamzmanue04e-20" target="_blank" rel="noopener sponsored" class="btn btn-gold">Ver en Amazon ↗</a>
+      </div>
+      <div class="gc r">
+        <div class="gc-cat">Interfaz de Audio</div>
+        <h3>Focusrite Scarlett 2i2 (4ª Gen)</h3>
+        <p>La interfaz de audio más recomendada para producción en casa. Preamplificadores limpios, latencia baja y la puerta de entrada para grabar batería y percusión con calidad real.</p>
+        <div class="gc-price">desde US$189.99</div>
+        <a href="https://www.amazon.com/dp/B0C5JRTS3Y?tag=onamzmanue04e-20" target="_blank" rel="noopener sponsored" class="btn btn-gold">Ver en Amazon ↗</a>
+      </div>
+      <div class="gc r">
+        <div class="gc-cat">Micrófono USB</div>
+        <h3>Blue Yeti USB Mic</h3>
+        <p>Plug & play para grabar voz, podcasts o transmitir en vivo sin interfaz adicional. El mic USB más vendido de Amazon, ideal para empezar.</p>
+        <div class="gc-price">desde US$69.99</div>
+        <a href="https://www.amazon.com/dp/B00N1YPXW2?tag=onamzmanue04e-20" target="_blank" rel="noopener sponsored" class="btn btn-gold">Ver en Amazon ↗</a>
+      </div>
+      <div class="gc r">
+        <div class="gc-cat">Monitoreo · Auriculares</div>
+        <h3>Audio-Technica ATH-M50X</h3>
+        <p>El estándar de la industria para mezclar y monitorear en casa. Aislamiento sólido y un sonido fiel para tomar decisiones de mezcla reales.</p>
+        <div class="gc-price">desde US$139</div>
+        <a href="https://www.amazon.com/dp/B00HVLUR86?tag=onamzmanue04e-20" target="_blank" rel="noopener sponsored" class="btn btn-gold">Ver en Amazon ↗</a>
+      </div>
+      <div class="gc r">
+        <div class="gc-cat">Práctica silenciosa</div>
+        <h3>Set de Almohadillas Silenciadoras</h3>
+        <p>Practica en casa sin molestar a los vecinos. Un set de 12 piezas que amortigua cajas, toms y platillos sin perder la sensación de golpe real.</p>
+        <div class="gc-price">desde US$33.99</div>
+        <a href="https://www.amazon.com/dp/B0DDJCQK5J?tag=onamzmanue04e-20" target="_blank" rel="noopener sponsored" class="btn btn-gold">Ver en Amazon ↗</a>
+      </div>
+      <div class="gc r">
+        <div class="gc-cat">Accesorio de grabación</div>
+        <h3>Facmogu Clips de Micrófono para Tambor</h3>
+        <p>Soporte de abrazadera para montar micrófonos directo en el aro de la caja o los toms, sin necesidad de pie adicional. Barato e imprescindible.</p>
+        <div class="gc-price">desde US$9.99</div>
+        <a href="https://www.amazon.com/dp/B0C1Z1Q52C?tag=onamzmanue04e-20" target="_blank" rel="noopener sponsored" class="btn btn-gold">Ver en Amazon ↗</a>
+      </div>
+    </div>
+
+    <p class="sp-title r" style="margin-top:3rem;">📝 Guías & Setups</p>
+    <div class="blog-grid r">
+      <div class="blc">
+        <h4>Mi Setup de Grabación de Batería en Casa</h4>
+        <p>El equipo exacto que uso para grabar batería y percusión afrocubana en un home studio real, sin presupuesto de estudio profesional.</p>
+        <a href="gear/setup-grabacion-bateria-en-casa.html" class="btn btn-ghost">Leer artículo →</a>
+      </div>
+      <div class="blc">
+        <h4>Cómo Empezar a Grabar Percusión en Casa</h4>
+        <p>Guía rápida de interfaz, micrófono y monitoreo para quien recién arranca a producir timba y beats urbanos desde cero.</p>
+        <a href="gear/como-empezar-a-grabar-percusion-en-casa.html" class="btn btn-ghost">Leer artículo →</a>
+      </div>
+      <div class="blc">
+        <h4>Practicar Batería Sin Molestar a los Vecinos</h4>
+        <p>Las almohadillas silenciadoras y accesorios que me permiten seguir practicando todos los días en departamento.</p>
+        <a href="gear/practicar-bateria-sin-molestar-vecinos.html" class="btn btn-ghost">Leer artículo →</a>
       </div>
     </div>
   </div>
