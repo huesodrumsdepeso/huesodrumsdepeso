@@ -596,16 +596,42 @@
 
 <!-- BOOK -->
 <!-- SECCIÓN TWITCH EN VIVO - HUESO DRUMS DE PESO -->
-<section id="twitch-live" style="max-width: 960px; margin: 40px auto; padding: 24px; background-color: #141414; border: 1px solid #D4AF37; border-radius: 12px; text-align: center; font-family: 'Montserrat', sans-serif;">
-  <h2 style="color: #D4AF37; font-size: 1.5rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px;">🥁 Estudio en Vivo — Twitch</h2>
-  <p style="color: #CCCCCC; font-size: 0.95rem; margin-bottom: 20px;">Producción de <strong>Neo Cuban Beat®</strong> &amp; <strong>HeavyTimba</strong> en Studio One + Batería en directo.</p>
-  <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; border: 1px solid #333333; background-color: #0D0D0D;">
-    <iframe src="https://player.twitch.tv/?channel=huesodrumsdepeso&parent=huesodrumsdepeso.com&parent=www.huesodrumsdepeso.com&parent=huesodrumsdepeso.pages.dev&parent=huesodrumsdepeso.musicacubanaindependiente.workers.dev&muted=true" frameborder="0" allowfullscreen="true" scrolling="no" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+<section id="twitch-live" style="max-width:960px;margin:40px auto;padding:24px;background-color:#141414;border:1px solid #D4AF37;border-radius:12px;text-align:center;font-family:'Inter',sans-serif;">
+  <h2 style="color:#D4AF37;font-size:1.5rem;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px;font-family:'Oswald',sans-serif;">🥁 Estudio en Vivo — Twitch</h2>
+  <p style="color:#CCCCCC;font-size:0.95rem;margin-bottom:20px;">Producción de <strong>Neo Cuban Beat®</strong> &amp; <strong>HeavyTimba</strong> en Studio One + Batería en directo.</p>
+
+  <!-- DESKTOP: embed Twitch -->
+  <div class="twitch-desktop" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:8px;border:1px solid #333;background:#0D0D0D;">
+    <iframe src="https://player.twitch.tv/?channel=huesodrumsdepeso&parent=huesodrumsdepeso.com&parent=www.huesodrumsdepeso.com&parent=huesodrumsdepeso.pages.dev&muted=true"
+      frameborder="0" allowfullscreen="true" scrolling="no"
+      style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
   </div>
-  <div style="margin-top: 20px;">
-    <a href="https://www.twitch.tv/huesodrumsdepeso" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #FF4500; color: #FFFFFF; font-weight: 700; text-decoration: none; padding: 12px 28px; border-radius: 6px; font-size: 0.95rem; letter-spacing: 0.5px;">🔥 ENTRAR AL STREAM Y CHATEAR EN TWITCH</a>
+
+  <!-- MOBILE: bloque visual con botón -->
+  <div class="twitch-mobile" style="display:none;background:linear-gradient(135deg,#0d0d0d,#1a0a00);border:1px solid rgba(212,175,55,0.2);border-radius:8px;padding:2rem 1.5rem;">
+    <div style="font-size:3rem;margin-bottom:0.8rem;">🥁</div>
+    <p style="color:#D4AF37;font-family:'Oswald',sans-serif;font-size:1.1rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">En Vivo en Twitch</p>
+    <p style="color:#999;font-size:0.85rem;margin-bottom:1.5rem;">Producción de Neo Cuban Beat® &amp; HeavyTimba en directo</p>
+    <a href="https://www.twitch.tv/huesodrumsdepeso" target="_blank" rel="noopener noreferrer"
+      style="display:inline-block;background:#FF4500;color:#fff;font-weight:700;text-decoration:none;padding:14px 32px;border-radius:6px;font-size:1rem;letter-spacing:0.5px;">
+      🔥 Abrir en Twitch
+    </a>
+  </div>
+
+  <div style="margin-top:20px;">
+    <a href="https://www.twitch.tv/huesodrumsdepeso" target="_blank" rel="noopener noreferrer"
+      style="display:inline-block;background-color:#FF4500;color:#fff;font-weight:700;text-decoration:none;padding:12px 28px;border-radius:6px;font-size:0.95rem;letter-spacing:0.5px;">
+      🔥 ENTRAR AL STREAM Y CHATEAR EN TWITCH
+    </a>
   </div>
 </section>
+
+<style>
+  @media (max-width: 768px) {
+    .twitch-desktop { display: none !important; }
+    .twitch-mobile  { display: block !important; }
+  }
+</style>
 
 <section class="book" id="book">
   <div class="wrap">
