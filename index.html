@@ -792,10 +792,7 @@
         <span class="entity">A UNO Music Entertainment LLC</span>
       </div>
 
-      <form name="contacto" method="POST" action="https://formsubmit.co/musicacubanaindependiente@gmail.com" class="r" id="contactForm">
-        <input type="hidden" name="_subject" value="Nuevo mensaje desde huesodrumsdepeso.com" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
+      <form name="contacto" class="r" id="contactForm">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
         <div class="frow">
           <div class="fg">
@@ -824,8 +821,9 @@
           <textarea id="fmsg" name="message" placeholder="Cuéntame sobre tu proyecto..." required></textarea>
         </div>
         <div>
-          <button type="submit" class="btn btn-gold" style="width:100%">Enviar Mensaje →</button>
-          <p class="fnote">Tu mensaje llega directo a musicacubanaindependiente@gmail.com</p>
+          <button type="submit" class="btn btn-gold" style="width:100%">Enviar por WhatsApp →</button>
+          <button type="button" id="cfEmail" class="btn btn-ghost" style="width:100%;margin-top:.6rem">Enviar por email</button>
+          <p class="fnote">Se abre WhatsApp o tu correo con el mensaje listo. Respondo personalmente.</p>
         </div>
       </form>
     </div>
@@ -906,26 +904,21 @@ document.getElementById('lead-form').addEventListener('submit',function(e){
     nav.style.background = scrollY > 60 ? 'rgba(13,13,13,0.99)' : 'rgba(13,13,13,0.95)';
   });
 
-  // Contact form — FormSubmit (AJAX)
+  // Contact form — envío por WhatsApp o email (sin servicios externos)
   const cf = document.getElementById('contactForm');
-  if (cf) cf.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (cf._honey && cf._honey.value) return;
-    const btn = cf.querySelector('button[type=submit]');
-    const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Enviando...';
-    try {
-      const r = await fetch('https://formsubmit.co/ajax/musicacubanaindependiente@gmail.com', {
-        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(cf)
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'error');
-      if (window.gtag) gtag('event', 'contact_form_submit', { service: cf.service.value });
-      cf.innerHTML = '<div style="text-align:center;padding:2rem;"><div style="font-size:2.5rem;margin-bottom:1rem;">✅</div><h3 style="font-family:Oswald,sans-serif;color:var(--gold);font-size:1.2rem;text-transform:uppercase;margin-bottom:0.5rem;">¡Mensaje enviado!</h3><p style="color:var(--muted);font-size:0.9rem;">Gracias por escribir. Te respondo a la brevedad.</p></div>';
-    } catch (err) {
-      btn.disabled = false; btn.textContent = txt;
-      alert('No se pudo enviar. Escríbeme por WhatsApp (+51 993 634 876) o a musicacubanaindependiente@gmail.com');
-    }
-  });
+  function cfSend(kind){
+    if (!cf.reportValidity()) return;
+    const v = n => (cf.elements[n].value || '').trim();
+    const t = 'Hola, te escribo desde huesodrumsdepeso.com\n\nNombre: ' + v('name') + '\nEmail: ' + v('email') + '\nSolicitud: ' + v('service') + '\n\n' + v('message');
+    if (window.gtag) gtag('event', 'contact_form_submit', { method: kind, service: v('service') });
+    if (kind === 'wa') window.open('https://wa.me/51993634876?text=' + encodeURIComponent(t), '_blank');
+    else location.href = 'mailto:musicacubanaindependiente@gmail.com?subject=' + encodeURIComponent('Contacto web — ' + v('service') + ' — ' + v('name')) + '&body=' + encodeURIComponent(t);
+  }
+  if (cf) {
+    cf.addEventListener('submit', e => { e.preventDefault(); cfSend('wa'); });
+    const be = document.getElementById('cfEmail');
+    if (be) be.addEventListener('click', () => cfSend('mail'));
+  }
 </script>
 </body>
 </html>
