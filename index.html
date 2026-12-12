@@ -854,6 +854,30 @@
 </section>
 
 <!-- FOOTER -->
+<!-- LEAD MAGNET -->
+<section id="checklist" style="padding:4rem 0;background:#111;border-top:1px solid rgba(212,175,55,.15);border-bottom:1px solid rgba(212,175,55,.15)">
+<div style="width:92%;max-width:720px;margin:0 auto;text-align:center">
+<p style="color:#FF4500;font-weight:600;letter-spacing:.1em;font-size:.8rem">GRATIS · PDF</p>
+<h2 style="font-family:Oswald,sans-serif;font-size:2rem;text-transform:uppercase;margin:.4rem 0">Tu catálogo One-Stop <span style="color:#D4AF37">en 10 pasos</span></h2>
+<p style="color:#ccc;margin-bottom:1.4rem">El checklist que uso para que mi música esté lista para cine, TV y publicidad con un solo clearing. Te lo envío a tu email.</p>
+<form id="lead-form" method="POST" action="https://d12ecb3f.sibforms.com/serve/MUIFALe6P1T4cDTEazdWe7UITemRZHkJnRYIfJ5wXkS9Y0y58mRnXoyTHIS_sPSFPkj22qvCZpyP9FB2WoETuH_tm11Zgh0Yet7j0WiN0mN8y9Wx-Z-DXdFQPklKbFTkFJq5eDv3vk8B67O1EzTRFygcl0jFUhbgJB0Uw9_QY3ko1LUXPasfuY-npL3gc0Fh-h7RKBcww9nD1Y3O2Q==" target="lead-frame" style="display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center">
+<input type="text" name="FIRSTNAME" placeholder="Tu nombre" style="flex:1;min-width:160px;padding:.85rem;border-radius:6px;border:1px solid #333;background:#0D0D0D;color:#F0F0F0;font:inherit">
+<input type="email" name="EMAIL" required placeholder="Tu email" style="flex:2;min-width:220px;padding:.85rem;border-radius:6px;border:1px solid #333;background:#0D0D0D;color:#F0F0F0;font:inherit">
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="es">
+<button type="submit" style="padding:.85rem 1.6rem;border:0;border-radius:6px;background:#D4AF37;color:#000;font-weight:700;cursor:pointer;font:inherit">Quiero el checklist</button>
+</form>
+<iframe name="lead-frame" style="display:none"></iframe>
+<p id="lead-ok" style="display:none;color:#D4AF37;margin-top:1rem;font-weight:600">¡Listo! Revisa tu email (y la carpeta de spam). También puedes <a href="/assets/checklist-catalogo-one-stop.pdf" target="_blank" style="text-decoration:underline">descargarlo aquí</a>.</p>
+<p style="font-size:.75rem;color:#777;margin-top:.8rem">Sin spam. Puedes darte de baja cuando quieras.</p>
+</div></section>
+<script>
+document.getElementById('lead-form').addEventListener('submit',function(e){
+ var f=this;if(f.action.indexOf('BREVO_FORM_URL')>-1){e.preventDefault();}
+ if(window.gtag)gtag('event','generate_lead',{lead_magnet:'checklist_one_stop'});
+ setTimeout(function(){f.style.display='none';document.getElementById('lead-ok').style.display='block';},400);
+});
+</script>
 <footer>
   <div class="wrap">
     <div class="flogo">Hueso Drums de Peso</div>
