@@ -792,9 +792,11 @@
         <span class="entity">A UNO Music Entertainment LLC</span>
       </div>
 
-      <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="r" id="contactForm">
-        <input type="hidden" name="form-name" value="contacto" />
-        <p style="display:none"><input name="bot-field" /></p>
+      <form name="contacto" method="POST" action="https://formsubmit.co/musicacubanaindependiente@gmail.com" class="r" id="contactForm">
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde huesodrumsdepeso.com" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
         <div class="frow">
           <div class="fg">
             <label for="fname">Nombre</label>
@@ -904,14 +906,26 @@ document.getElementById('lead-form').addEventListener('submit',function(e){
     nav.style.background = scrollY > 60 ? 'rgba(13,13,13,0.99)' : 'rgba(13,13,13,0.95)';
   });
 
-  // Contact form — Netlify Forms (manejo nativo, sin JS extra necesario)
-  // Muestra mensaje de éxito si Netlify redirige con ?success=true
-  if (window.location.search.includes('success=true')) {
-    const form = document.getElementById('contactForm');
-    if (form) {
-      form.innerHTML = '<div style="text-align:center;padding:2rem;"><div style="font-size:2.5rem;margin-bottom:1rem;">✅</div><h3 style="font-family:Oswald,sans-serif;color:var(--gold);font-size:1.2rem;text-transform:uppercase;margin-bottom:0.5rem;">¡Mensaje enviado!</h3><p style="color:var(--muted);font-size:0.9rem;">Gracias por escribir. Te respondo a la brevedad.</p></div>';
+  // Contact form — FormSubmit (AJAX)
+  const cf = document.getElementById('contactForm');
+  if (cf) cf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (cf._honey && cf._honey.value) return;
+    const btn = cf.querySelector('button[type=submit]');
+    const txt = btn.textContent; btn.disabled = true; btn.textContent = 'Enviando...';
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/musicacubanaindependiente@gmail.com', {
+        method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(cf)
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === 'false' || j.success === false) throw new Error(j.message || 'error');
+      if (window.gtag) gtag('event', 'contact_form_submit', { service: cf.service.value });
+      cf.innerHTML = '<div style="text-align:center;padding:2rem;"><div style="font-size:2.5rem;margin-bottom:1rem;">✅</div><h3 style="font-family:Oswald,sans-serif;color:var(--gold);font-size:1.2rem;text-transform:uppercase;margin-bottom:0.5rem;">¡Mensaje enviado!</h3><p style="color:var(--muted);font-size:0.9rem;">Gracias por escribir. Te respondo a la brevedad.</p></div>';
+    } catch (err) {
+      btn.disabled = false; btn.textContent = txt;
+      alert('No se pudo enviar. Escríbeme por WhatsApp (+51 993 634 876) o a musicacubanaindependiente@gmail.com');
     }
-  }
+  });
 </script>
 </body>
 </html>
