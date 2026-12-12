@@ -930,7 +930,17 @@ document.getElementById('lead-form').addEventListener('submit',function(e){
   if (window.location.search.includes('success=true')) {
     var form = document.getElementById('contactForm');
     if (form) {
-      form.innerHTML = '<div style="text-align:center;padding:3rem;"><div style="font-size:3rem;margin-bottom:1rem;">&#x2705;</div><h3 style="font-family:Oswald,sans-serif;color:var(--gold);font-size:1.2rem;text-transform:uppercase;margin-bottom:0.5rem;letter-spacing:1px;">Mensaje enviado!</h3><p style="color:var(--muted);font-size:0.9rem;">Gracias por escribir. Te respondo a la brevedad en hola@huesodrumsdepeso.com</p></div>';
+      form.innerHTML = '<div style="text-align:center;padding:3rem;"><div style="font-size:3rem;margin-bottom:1rem;">&#x2705;</div><h3 style="font-family:Oswald,sans-serif;color:var(--gold);font-size:1.2rem;text-transform:uppercase;margin-bottom:0.5rem;letter-spacing:1px;">Mensaje enviado!</h3><p style="color:var(--muted);font-size:0.9rem;">Gracias por escribir. Te respondo a la brevedad en hola@huesodrumsdepeso.com</p><p style="color:var(--muted);font-size:0.8rem;margin-top:1rem;">Redirigiendo en <span id="cfCount">5</span> segundos...</p></div>';
+      var n = 5;
+      var interval = setInterval(function(){
+        n--;
+        var el = document.getElementById('cfCount');
+        if (el) el.textContent = n;
+        if (n <= 0) {
+          clearInterval(interval);
+          window.location.href = window.location.pathname + '#contact';
+        }
+      }, 1000);
     }
   }
 </script>
